@@ -12,9 +12,9 @@ FAISS_INDEX_PATH = OUTPUT_DIR / "faces.index"
 METADATA_PATH = OUTPUT_DIR / "faces_metadata.pkl"
 EMBEDDING_DIM = 512
 
-# Initialize InsightFace and FAISS
-app = FaceAnalysis(name="buffalo_l", providers=["CPUExecutionProvider"])
-app.prepare(ctx_id=0) # TODO: edit det_size if the detection is wonky
+# Initialize
+face_app = FaceAnalysis(name="buffalo_l", providers=["CPUExecutionProvider"])
+face_app.prepare(ctx_id=0) # TODO: edit det_size if the detection is wonky
 
 index = faiss.IndexIDMap(faiss.IndexFlatIP(EMBEDDING_DIM))
 metadata = []
@@ -33,7 +33,7 @@ for image_path in PAINTINGS_DIR.iterdir():
         print(f"[WARNING] Failed to load {image_path.name}: {e}")
         continue
 
-    faces = app.get(image_np) # TODO: adjust det_score if the detection is wonky
+    faces = face_app.get(image_np) # TODO: adjust det_score if the detection is wonky
     for face in faces:
         embedding = face.normed_embedding.astype("float32")
         embedding_np = np.expand_dims(embedding, axis=0) # Restructures embedding to (1, 512) for FAISS
