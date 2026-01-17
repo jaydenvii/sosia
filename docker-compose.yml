@@ -1,0 +1,10 @@
+version: "3.8"
+
+services:
+  doppelganger:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./preprocessed:/app/preprocessed
+    restart: unless-stopped

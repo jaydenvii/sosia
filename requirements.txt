@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+numpy
+faiss-cpu
+pillow
+insightface
+onnxruntime
+python-multipart
