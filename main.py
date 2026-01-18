@@ -1,16 +1,15 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
-import pickle # TODO: replace pickle with an actual DB, probably PostgresSQL
 from pathlib import Path
 import numpy as np
 import faiss
 from PIL import Image
 from insightface.app import FaceAnalysis
 import io
+from db import get_face
 
 # Constants
 OUTPUT_DIR = Path("preprocessed")
 FAISS_INDEX_PATH = OUTPUT_DIR / "faces.index"
-METADATA_PATH = OUTPUT_DIR / "faces_metadata.pkl"
 EMBEDDING_DIM = 512
 
 # Initialze
@@ -20,8 +19,6 @@ face_app = FaceAnalysis(name="buffalo_l", providers=["CPUExecutionProvider"])
 face_app.prepare(ctx_id=0) # TODO: edit det_size if the detection is wonky
 
 faiss_index = faiss.read_index(str(FAISS_INDEX_PATH))
-with open(METADATA_PATH, "rb") as f:
-    metadata = pickle.load(f)
 
 # TODO: comment this endpoint
 @app.post("/search")
@@ -47,7 +44,7 @@ async def search(file: UploadFile = File(...)):
     
     distance, indices = faiss_index.search(embedding_np, 1)
     idx = indices[0, 0]
-    face_metadata = metadata[idx]
+    face_metadata = get_face(int(idx))
 
     return { # TODO: clean up the return
         "distance": float(distance),

@@ -1,15 +1,14 @@
-import pickle # TODO: replace pickle with an actual DB, probably PostgresSQL
 from pathlib import Path
 import numpy as np
 import faiss
 from PIL import Image
 from insightface.app import FaceAnalysis
+from db import insert_faces
 
 # Constants
-PAINTINGS_DIR = Path("paintings")
+PAINTINGS_DIR = Path("test") # TODO: revert this to paintings
 OUTPUT_DIR = Path("preprocessed")
 FAISS_INDEX_PATH = OUTPUT_DIR / "faces.index"
-METADATA_PATH = OUTPUT_DIR / "faces_metadata.pkl"
 EMBEDDING_DIM = 512
 
 # Initialize
@@ -27,7 +26,7 @@ for image_path in PAINTINGS_DIR.iterdir():
         continue
 
     try:
-        image = Image.open(image_path)
+        image = Image.open(image_path).convert("RGB")
         image_np = np.array(image)
     except Exception as e:
         print(f"[WARNING] Failed to load {image_path.name}: {e}")
@@ -52,7 +51,6 @@ for image_path in PAINTINGS_DIR.iterdir():
 
 # Store results
 faiss.write_index(index, str(FAISS_INDEX_PATH))
-with open(METADATA_PATH, "wb") as f:
-    pickle.dump(metadata, f)
+insert_faces(metadata)
 
 print(f"Total faces indexed: {index.ntotal}")

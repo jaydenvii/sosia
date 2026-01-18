@@ -6,3 +6,4 @@ pillow
 insightface
 onnxruntime
 python-multipart
+psycopg2-binary

@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
 COPY preprocess_paintings.py .
+COPY db.py .
 COPY preprocessed/ ./preprocessed/
 
 EXPOSE 8000

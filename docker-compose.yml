@@ -1,10 +1,31 @@
 version: "3.8"
 
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: doppelganger
+      POSTGRES_USER: doppelganger
+      POSTGRES_PASSWORD: doppelganger_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
   doppelganger:
     build: .
     ports:
       - "8000:8000"
     volumes:
       - ./preprocessed:/app/preprocessed
+      - ./test:/app/test # TODO: remove
+    environment:
+      DATABASE_URL: postgresql://doppelganger:doppelganger_password@db:5432/doppelganger
+    depends_on:
+      - db
     restart: unless-stopped
+
+volumes:
+  postgres_data:
