@@ -29,7 +29,7 @@ async def search(file: UploadFile = File(...)):
     
     try:
         image_bytes = await file.read()
-        image = Image.open(io.BytesIO(image_bytes))
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         image_np = np.array(image)
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Failed to process image: {str(e)}")

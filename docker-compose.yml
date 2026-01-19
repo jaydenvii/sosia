@@ -19,9 +19,9 @@ services:
     ports:
       - "8000:8000"
     volumes:
+      - ./backend:/app
       - ./backend/preprocessed:/app/preprocessed
-      - ./backend/test:/app/test # TODO: remove
-      # - ./backend/paintings:/app/paintings
+      - ./backend/paintings:/app/paintings
     environment:
       DATABASE_URL: postgresql://doppelganger:doppelganger_password@db:5432/doppelganger
     depends_on:
