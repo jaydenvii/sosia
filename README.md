@@ -4,10 +4,10 @@ Sosia is a machine learning web app that takes your face and finds your historic
 
 ## Some examples
 
-![Home Preview](./docs/readme/homepreview.png)
-![Test 1](./docs/readme/test1.png)
-![Test 2](./docs/readme/test2.png)
-![Test 3](./docs/readme/test3.png)
+<img src="./docs/readme/homepreview.png" alt="Home Preview" width="600">
+<img src="./docs/readme/test1.png" alt="Test 1" width="600">
+<img src="./docs/readme/test2.png" alt="Test 2" width="600">
+<img src="./docs/readme/test3.png" alt="Test 3" width="600">
 
 ## Installation
 
