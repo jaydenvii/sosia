@@ -1,4 +1,6 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pathlib import Path
 import numpy as np
 import faiss
@@ -10,10 +12,19 @@ from db import get_face
 # Constants
 OUTPUT_DIR = Path("preprocessed")
 FAISS_INDEX_PATH = OUTPUT_DIR / "faces.index"
+PAINTINGS_DIR = Path("paintings")
 EMBEDDING_DIM = 512
 
 # Initialze
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 face_app = FaceAnalysis(name="buffalo_l", providers=["CPUExecutionProvider"])
 face_app.prepare(ctx_id=0) # TODO: edit det_size if the detection is wonky
@@ -54,3 +65,10 @@ async def search(file: UploadFile = File(...)):
         "query_bbox": face.bbox.tolist(),
         "query_det_score": float(face.det_score)
     }
+
+@app.get("/paintings/{filename}")
+async def get_painting(filename: str):
+    file_path = PAINTINGS_DIR / filename
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found")
+    return FileResponse(file_path)
