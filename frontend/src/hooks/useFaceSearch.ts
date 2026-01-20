@@ -54,6 +54,13 @@ export const useFaceSearch = () => {
     }
   };
 
+  const reset = () => {
+    setSelectedFile(null);
+    setResult(null);
+    setError("");
+    setLoading(false);
+  };
+
   return {
     selectedFile,
     result,
@@ -61,5 +68,6 @@ export const useFaceSearch = () => {
     loading,
     handleFileChange,
     handleSubmit,
+    reset,
   };
 };
