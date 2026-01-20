@@ -2,7 +2,11 @@
 
 Sosia is a machine learning web app that takes your face and finds your historical doppelganger via a classical painting.
 
-## Some examples
+## Tech Used
+
+Sosia was built with a React frontend and a FastAPI backend that utilized InsightFace's buffalo_1 model for facial processing. PostgreSQL was used as the database and Docker was used to containerize the whole application.
+
+## Some Examples
 
 <img src="./docs/readme/homepreview.png" alt="Home Preview" width="600">
 <img src="./docs/readme/test1.png" alt="Test 1" width="600">
