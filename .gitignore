@@ -1,3 +1,5 @@
+.env
+
 # Backend
 __pycache__/
 paintings/
